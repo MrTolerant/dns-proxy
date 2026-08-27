@@ -42,8 +42,8 @@ def handle_client(client_conn, tls_dns_server_addr):
             domain_name = parse_domain_name(query)  # Extract domain name from query.
             logger.info(f"Received DNS query for {domain_name}")
 
-            # Setup an SSL/TLS context for secure connection.
-            context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+            # Setup an SSL/TLS context for a client verifying the upstream DoT server.
+            context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH)
             # Connect to TLS DNS server and wrap the connection with SSL/TLS.
             with socket.create_connection(tls_dns_server_addr, timeout=10) as raw_sock:
                 with context.wrap_socket(
